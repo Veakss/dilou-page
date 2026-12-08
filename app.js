@@ -397,7 +397,7 @@ function updateSyncBadge() {
     : 'Vérifié toutes les 30 secondes.';
 }
 
-const LECTURE_EN_RETARD_MS = 3 * 3600 * 1000;   // le robot passe toutes les heures (et à la demande)
+const LECTURE_EN_RETARD_MS = 17 * 3600 * 1000;  // le robot passe à 10 h et 18 h (et à la demande) : 16 h la nuit
 
 /**
  * Ce que dit l'état du robot, sans toucher à la page (essayé par « tests/essai_page.sh logique »).
@@ -453,7 +453,7 @@ function decrireRobot(robot, queue, maintenant = Date.now()) {
     etat = 'attente';
     message = 'Robot pas encore passé';
   }
-  return { etat, message, details: details.join('\n') || 'Le robot lit la boîte UTC toutes les heures, et tout de suite avec « Actualiser ».' };
+  return { etat, message, details: details.join('\n') || 'Le robot lit la boîte UTC à 10 h et 18 h, et tout de suite avec « Actualiser ».' };
 }
 
 function updateRobotStatus() {
